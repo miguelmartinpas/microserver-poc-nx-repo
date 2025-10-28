@@ -1,0 +1,26 @@
+{
+  "name": "@microserver-poc-nx-repo/poc-microserver-01-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@microserver-poc-nx-repo/poc-microserver-01"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/poc-microserver-01-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@microserver-poc-nx-repo/poc-microserver-01:build",
+          "@microserver-poc-nx-repo/poc-microserver-01:serve"
+        ]
+      }
+    }
+  }
+}
