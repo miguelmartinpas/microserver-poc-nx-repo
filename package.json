@@ -2,18 +2,26 @@
   "name": "@microserver-poc-nx-repo/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start:server:01": "nx serve poc-microserver-01 --inspect=inspect --port=9230",
+    "build:server:01": "nx build poc-microserver-01",
+    "start:server:02": "nx serve poc-microserver-02 --inspect=inspect --port=9231",
+    "build:server:02": "nx build poc-microserver-02"
+  },
   "private": true,
   "dependencies": {
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
+    "@nestjs/mapped-types": "*",
     "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/swagger": "^11.2.1",
     "axios": "^1.6.0",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.8.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.8.0",
+    "@nestjs/cli": "^11.0.10",
     "@nestjs/schematics": "^11.0.0",
     "@nestjs/testing": "^11.0.0",
     "@nx/docker": "22.0.1",

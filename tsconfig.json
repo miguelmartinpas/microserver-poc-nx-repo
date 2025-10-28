@@ -8,6 +8,9 @@
     },
     {
       "path": "./apps/poc-microserver-01"
+    },
+    {
+      "path": "./apps/poc-microserver-02"
     }
   ]
 }

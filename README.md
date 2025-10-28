@@ -99,3 +99,74 @@ And join the Nx community:
 - [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
 - [Our Youtube channel](https://www.youtube.com/@nxdevtools)
 - [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+
+# comands
+
+npx create-nx-workspace@latest microserver-poc-nx-repo
+Need to install the following packages:
+create-nx-workspace@22.0.1
+Ok to proceed? (y) y
+
+
+ NX   Let's create a new workspace [https://nx.dev/getting-started/intro]
+
+✔ Which stack do you want to use? · node
+✔ What framework should be used? · nest
+✔ Application name · poc-microserver-01
+✔ Would you like to generate a Dockerfile? [https://docs.docker.com/] · Yes
+✔ Which unit test runner would you like to use? · jest
+✔ Would you like to use ESLint? · Yes
+✔ Would you like to use Prettier for code formatting? · Yes
+✔ Which AI agents would you like to set up? (space to select, enter to confirm) · No items were selected
+
+✔ Which CI provider would you like to use? · skip
+✔ Would you like remote caching to make your build faster? · skip
+
+ NX   Creating your v22.0.1 workspace.
+
+✔ Installing dependencies with npm
+✔ Successfully created the workspace: microserver-poc-nx-repo
+
+
+add new app 
+
+npx nx generate @nx/node:app apps/poc-microserver-02 --framework=nest
+
+ NX  Generating @nx/node:application
+
+✔ Which linter would you like to use? · eslint
+✔ Which unit test runner would you like to use? · jest
+✔ Which end-to-end test runner would you like to use? · none
+CREATE apps/poc-microserver-02/src/assets/.gitkeep
+CREATE apps/poc-microserver-02/src/main.ts
+CREATE apps/poc-microserver-02/tsconfig.app.json
+CREATE apps/poc-microserver-02/tsconfig.json
+CREATE apps/poc-microserver-02/webpack.config.js
+UPDATE .vscode/launch.json
+CREATE apps/poc-microserver-02/package.json
+CREATE apps/poc-microserver-02/eslint.config.mjs
+CREATE apps/poc-microserver-02/.spec.swcrc
+CREATE apps/poc-microserver-02/tsconfig.spec.json
+CREATE apps/poc-microserver-02/jest.config.ts
+UPDATE tsconfig.json
+CREATE apps/poc-microserver-02/src/app/app.controller.ts
+CREATE apps/poc-microserver-02/src/app/app.module.ts
+CREATE apps/poc-microserver-02/src/app/app.service.ts
+CREATE apps/poc-microserver-02/src/app/app.controller.spec.ts
+CREATE apps/poc-microserver-02/src/app/app.service.spec.ts
+
+ NX   👀 View Details of @microserver-poc-nx-repo/poc-microserver-02
+
+Run "nx show project @microserver-poc-nx-repo/poc-microserver-02" to view details about this project.
+
+
+ NX   👀 View Details of @microserver-poc-nx-repo/poc-microserver-02
+
+Run "nx show project @microserver-poc-nx-repo/poc-microserver-02" to view details about this project.
+
+
+añadir recurso
+
+npx nest g res products
+
