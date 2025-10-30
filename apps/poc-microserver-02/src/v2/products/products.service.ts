@@ -1,8 +1,8 @@
 import { Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { CreateProductV2Dto } from './dto/create-product.dto';
 import { UpdateProductV2Dto } from './dto/update-product.dto';
-import { ProductV2 } from './entities/product.entity';
 import { PrismaClient } from '@prisma/client';
+import { PaginationDto } from '../../common/dto/pagination.dto';
 
 @Injectable()
 export class ProductsV2Service extends PrismaClient implements OnModuleInit {
@@ -14,25 +14,33 @@ export class ProductsV2Service extends PrismaClient implements OnModuleInit {
     this.logger.log('Database connected');
   }
 
-  private products: ProductV2[] = []
-
   create(createProductDto: CreateProductV2Dto) {
-    const { name, price} = createProductDto;
-
-    const newProduct = new ProductV2((new Date()).toISOString(), name, price)
-    this.products.push(newProduct);
-
-    return newProduct;
-
-    return createProductDto;
+    return this.product.create({ data: createProductDto})
   }
 
-  findAll() {
-    return this.products;
+  async findAll(paginationDto: PaginationDto) {
+    const { page = 0, itemsPerPage = 10 } = paginationDto || {};
+
+    const totalItems = await this.product.count() ;
+    const lastPage = Math.ceil(totalItems/itemsPerPage);
+
+    return {
+      data: await this.product.findMany({
+        skip: (page-1) * itemsPerPage,
+        take: itemsPerPage
+      }),
+      metadata: {
+        page: page,
+        itemsPerPage,
+        totalItems,
+        firstPage: 1,
+        lastPage
+      }
+    }
   }
 
-  findOne(id: string) {
-    const product = this.products.find(p => p.id === id);
+  findOne(id: number) {
+    const product = this.product.findFirst({ where: { id } });
 
     if (!product) {
       throw new NotFoundException(`Product with id ${id} not found`);
@@ -41,20 +49,12 @@ export class ProductsV2Service extends PrismaClient implements OnModuleInit {
     return product;
   }
 
-  update(id: string, updateProductDto: UpdateProductV2Dto) {
+  update(id: number, updateProductDto: UpdateProductV2Dto) {
     return { msg: `This action updates a #${id} product`};
   }
 
-  remove(id: string) {
+  remove(id: number) {
     const product = this.findOne(id);
-
-    if (!product) {
-      throw new NotFoundException(`Product with id ${id} not found`);
-    }
-
-    const productsFilterd = this.products.filter(p => p.id !== id);
-
-    this.products = productsFilterd;
 
     return product;
   }
