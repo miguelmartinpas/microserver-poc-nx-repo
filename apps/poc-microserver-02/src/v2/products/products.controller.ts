@@ -1,13 +1,13 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { ProductsService } from './products.service';
+import { ProductsV2Service } from './products.service';
 import { CreateProductV2Dto } from './dto/create-product.dto';
 import { UpdateProductV2Dto } from './dto/update-product.dto';
 import { ApiTags } from '@nestjs/swagger';
 
 @ApiTags('Products v2')
 @Controller('v2/products')
-export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+export class ProductsV2Controller {
+  constructor(private readonly productsService: ProductsV2Service) {}
 
   @Post()
   create(@Body() createProductDto: CreateProductV2Dto) {
